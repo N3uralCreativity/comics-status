@@ -56,7 +56,7 @@
   {
     "id": "mangaball",
     "name": "Mangaball",
-    "home": "https://mangaball.com",
+    "home": "https://mangaball.net",
     "status": "supported",
     "ui": "inject",
     "features": {
@@ -67,7 +67,7 @@
     },
     "note": "Collects chapters from many sites and languages; pick a group to choose the language.",
     "probe": {
-      "url": "https://mangaball.com/",
+      "url": "https://mangaball.net/",
       "expect": "MangaBall"
     }
   },
