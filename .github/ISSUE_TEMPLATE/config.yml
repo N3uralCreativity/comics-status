@@ -1,0 +1,9 @@
+# Support moved to the Discord server: GitHub's "New issue" page only links there.
+blank_issues_enabled: false
+contact_links:
+  - name: Get help on Discord
+    url: https://discord.gg/U5vbV77w7S
+    about: Site problems, bugs and site requests are handled in #help and #site-requests on the Comics Downloader Discord server.
+  - name: Site status
+    url: https://status.n3uralcreativity.top
+    about: Check whether a site is down before asking.

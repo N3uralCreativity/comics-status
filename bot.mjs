@@ -1,9 +1,10 @@
 // The support bot on the status page: scripted, no AI, no server. The conversation is a pure
 // reducer (step) over flows.json, sites.json and status.json, so it can be tested on recorded
 // conversations; the DOM part at the bottom only draws it. Nothing typed leaves the page until the
-// reader opens the GitHub link it builds.
+// reader copies the report and posts it on the Discord server.
 
-export const ISSUE_REPO = 'https://github.com/N3uralCreativity/comics-status';
+/** Support moved from GitHub issues to the Discord server (#help). */
+export const SUPPORT_URL = 'https://discord.gg/U5vbV77w7S';
 const STATE_TEXT = {
   up: 'working',
   challenge: 'working, may ask for a browser check',
@@ -398,7 +399,7 @@ export function step(state, input, { flows, sites, status, presence, now = Date.
   return { state: s, ...out };
 }
 
-/** The issue: a prefilled GitHub form link and the same text to copy by hand. */
+/** The report: text to copy into a #help post on the Discord server, and the link to get there. */
 export function report(s, { flows, sites }) {
   const site = sites.find((x) => x.id === s.site);
   const error = flows.errors.find((e) => e.id === s.error);
@@ -428,8 +429,7 @@ export function report(s, { flows, sites }) {
     `Series: ${fields.series || 'not given'}`,
     `In their words: ${fields.details}`,
   ].join('\n');
-  const params = new URLSearchParams({ template: 'site-problem.yml', title, ...fields });
-  return { title, body, url: `${ISSUE_REPO}/issues/new?${params}` };
+  return { title, body, url: SUPPORT_URL };
 }
 
 // The page: the launcher in the corner opens the chat window (#bot). Not run in tests.
@@ -489,7 +489,7 @@ if (typeof document !== 'undefined') {
       link.href = turn.report.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Open the report on GitHub';
+      link.textContent = 'Open #help on Discord';
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.textContent = 'Copy the report';
