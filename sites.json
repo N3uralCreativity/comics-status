@@ -536,7 +536,7 @@
   {
     "id": "comix",
     "name": "Comix",
-    "home": "https://comix.to",
+    "home": "https://comix.li",
     "status": "beta",
     "ui": "panel",
     "features": {
@@ -553,7 +553,7 @@
       "Then press Download this chapter in the panel, and keep the chapter open in its tab until it has saved."
     ],
     "probe": {
-      "url": "https://comix.to",
+      "url": "https://comix.li",
       "expect": "comix"
     }
   },
