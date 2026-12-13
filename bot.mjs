@@ -444,6 +444,9 @@ if (typeof document !== 'undefined') {
   const STATUS_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     ? 'status.local.json'
     : 'https://gist.githubusercontent.com/N3uralCreativity/d7df8d80e3e844114aa9b90c700e2b84/raw/status.json';
+  // While the server side is being updated, the helper opens on this error instead of its questions. '' turns it back on
+  // (then also restore the help section in index.html and its "Available 24/7").
+  const DOWN = 'This version of the helper is outdated, so it is off until its update on our server is done.';
   let data;
   let state = {};
   let opener = null;
@@ -633,6 +636,16 @@ if (typeof document !== 'undefined') {
     opener = document.activeElement;
     root.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
+    if (DOWN) {
+      if (!log.childElementCount) {
+        const p = document.createElement('p');
+        p.className = 'msg from-bot is-error';
+        const discord = Object.assign(document.createElement('a'), { href: 'https://discord.gg/U5vbV77w7S', textContent: 'Discord server' });
+        p.append(DOWN, '\n\nUntil it’s back, open a post in #help on the ', discord, ' and say which site, which chapter and what you saw.');
+        add(p);
+      }
+      return root.querySelector('.bot-close').focus();
+    }
     if (data) return (options.querySelector('button') ?? field).focus();
     const [flows, sites, status] = await Promise.all([get('flows.json'), get('sites.json'), get(STATUS_URL)]);
     if (!flows || !sites) return line('bot', 'The helper couldn’t load. Reload the page to try again.');

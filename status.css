@@ -440,6 +440,9 @@ h2 {
   border-left: 3px solid var(--accent);
   background: var(--paper-sunk);
 }
+.msg.is-error {
+  border-left: 3px solid var(--down);
+}
 .msg.from-dev b {
   font-size: 0.75rem;
   color: var(--accent);
