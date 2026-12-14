@@ -435,17 +435,8 @@ h2 {
   border-bottom-left-radius: 4px;
   background: var(--paper-sunk);
 }
-.msg.from-dev {
-  border-bottom-left-radius: 4px;
-  border-left: 3px solid var(--accent);
-  background: var(--paper-sunk);
-}
 .msg.is-error {
   border-left: 3px solid var(--down);
-}
-.msg.from-dev b {
-  font-size: 0.75rem;
-  color: var(--accent);
 }
 .msg.from-you {
   margin-left: auto;
@@ -496,9 +487,7 @@ h2 {
 .options:empty {
   display: none;
 }
-.options button,
-.report button,
-.report .button {
+.options button {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -511,8 +500,7 @@ h2 {
   text-decoration: none;
   cursor: pointer;
 }
-.options button:hover,
-.report button:hover {
+.options button:hover {
   background: var(--accent-wash);
 }
 
@@ -522,8 +510,7 @@ h2 {
   padding: 10px 12px;
   border-top: 1px solid var(--rule);
 }
-.bot-input input,
-.report textarea {
+.bot-input input {
   flex: 1;
   min-width: 0;
   padding: 9px 14px;
@@ -545,22 +532,9 @@ h2 {
   color: var(--accent-ink);
   cursor: pointer;
 }
-
-.report {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 8px;
-}
-.report .button {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.report textarea {
-  flex-basis: 100%;
-  border-radius: 10px;
-  font-size: 0.8125rem;
-  resize: vertical;
+.bot-input button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 @media (max-width: 560px) {
