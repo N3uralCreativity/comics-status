@@ -53,9 +53,6 @@ if (typeof document !== 'undefined') {
   const send = form.querySelector('button');
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const CHAT_URL = local ? 'http://127.0.0.1:8791' : 'https://chat.n3uralcreativity.top';
-  // Until the new chat/worker.mjs is deployed, the live page opens on this error. '' turns the helper on
-  // (then also restore the help section in index.html and its subtitle).
-  const DOWN = local ? '' : 'This version of the helper is outdated, so it is off until its update on our server is done.';
   const browser = browserName(navigator.userAgent);
   const GREETING =
     'Hi, I’m the Comics Downloader helper, an AI. Ask me about the extension or a site, in any language. I can get things wrong; if I can’t sort it out, I’ll get you to a person on our Discord server.';
@@ -156,20 +153,14 @@ if (typeof document !== 'undefined') {
     history = [];
     log.replaceChildren();
     options.replaceChildren();
-    if (DOWN) {
-      root.querySelector('.bot-who p').textContent = 'Down for an update';
-      line('bot', `${DOWN}\n\nUntil it’s back, open a post in #help on the Discord server, ${SUPPORT_URL}, and say which site, which chapter and what you saw.`, true);
-      return root.querySelector('.bot-close').focus();
-    }
     line('bot', GREETING);
-    form.hidden = false;
     field.focus({ preventScroll: true });
   };
   const open = () => {
     opener = document.activeElement;
     root.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
-    if (!log.childElementCount || DOWN) restart();
+    if (!log.childElementCount) restart();
     else field.focus({ preventScroll: true });
   };
   const close = () => {

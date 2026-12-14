@@ -54,11 +54,12 @@
 
       <section class="help" aria-labelledby="help-title">
         <h2 id="help-title">Something not working?</h2>
-        <p><span class="state" data-state="down">Support helper down</span></p>
         <p class="note">
-          The support helper is down for now, waiting for an update on our server. Until it’s back, open a post in #help on
-          the <a href="https://discord.gg/U5vbV77w7S">Discord server</a> and say which site, which chapter and what you saw.
+          The helper in the corner answers from the Help page and each site’s latest check. When it can’t sort it out, it opens
+          a private ticket for you on the <a href="https://discord.gg/U5vbV77w7S">Discord server</a>, with your conversation
+          already in it.
         </p>
+        <button type="button" class="open-bot" data-open-bot>Ask the helper</button>
       </section>
 
       <noscript><p>This page needs JavaScript to show the sites and their latest check.</p></noscript>
@@ -92,7 +93,7 @@
       </header>
       <div class="log" role="log" aria-live="polite"></div>
       <div class="options"></div>
-      <form class="bot-input" hidden>
+      <form class="bot-input">
         <label class="visually-hidden" for="bot-input">Your message</label>
         <input id="bot-input" type="text" autocomplete="off" maxlength="1500" placeholder="Ask about a site or the extension" />
         <button type="submit" aria-label="Send">
