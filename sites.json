@@ -545,7 +545,7 @@
       "all": false,
       "groups": false
     },
-    "note": "Open a chapter, scroll through it to the end, then save it from the panel. One chapter at a time: comix keeps its chapter data to its own reader, so the extension saves what the reader has shown you. For the whole series, the panel can get it from another site that has it, or, at your own risk, straight from comix in background tabs.",
+    "note": "Three ways, all in the panel. Whole series, the main one: the same series from another site you allowed; pick the most up to date and download it there. From Comix: straight from comix in background tabs, version 4’s way, at your own risk. This chapter: open a chapter, scroll through it to the end, then save it, one at a time.",
     "steps": [
       "Open the chapter you want on Comix. Only an open chapter can be saved, one at a time.",
       "Scroll down to the very end of the chapter and wait until every page has finished loading: no loading animation left anywhere.",
