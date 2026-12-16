@@ -156,7 +156,25 @@ if (typeof document !== 'undefined') {
     line('bot', GREETING);
     field.focus({ preventScroll: true });
   };
+  // The bubble by the launcher: shown a few seconds after the page opens, then not for a week once closed
+  // or once the helper is opened (remembered in this browser only).
+  const teaser = document.getElementById('bot-teaser');
+  const TEASER_KEY = 'cdl-helper-teaser';
+  const hideTeaser = () => {
+    teaser.hidden = true;
+    try {
+      localStorage.setItem(TEASER_KEY, String(Date.now()));
+    } catch {}
+  };
+  let teased = 0;
+  try {
+    teased = Number(localStorage.getItem(TEASER_KEY)) || 0;
+  } catch {}
+  if (Date.now() - teased > 7 * 24 * 3600_000) setTimeout(() => (teaser.hidden = !root.hidden), 2500);
+  teaser.querySelector('.bot-teaser-close').addEventListener('click', hideTeaser);
+
   const open = () => {
+    hideTeaser();
     opener = document.activeElement;
     root.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
@@ -166,7 +184,8 @@ if (typeof document !== 'undefined') {
   const close = () => {
     root.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
-    (opener instanceof HTMLElement && opener !== document.body ? opener : launcher).focus();
+    // Back where the reader came from, unless that was the bubble, which is gone by now.
+    (opener instanceof HTMLElement && opener !== document.body && !opener.closest('[hidden]') ? opener : launcher).focus();
   };
 
   for (const b of document.querySelectorAll('[data-open-bot]')) b.addEventListener('click', open);
