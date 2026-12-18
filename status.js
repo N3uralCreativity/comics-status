@@ -170,7 +170,7 @@ async function notices() {
   for (const n of list) {
     if (typeof n?.text !== 'string' || (n.until && !(Date.parse(n.until) > now))) continue;
     const p = el('p', { class: 'notice' }, n.text);
-    if (typeof n.link === 'string' && n.link.startsWith('https://')) p.append(' ', el('a', { href: n.link }, 'More'));
+    if (typeof n.link === 'string' && n.link.startsWith('https://')) p.append(' ', el('a', { href: n.link }, typeof n.linkLabel === 'string' ? n.linkLabel : 'More'));
     $('notices').append(p);
   }
 }
