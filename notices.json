@@ -1,6 +1,13 @@
 {
   "notices": [
     {
+      "id": "christmas-giveaway-2026",
+      "text": "Christmas giveaway: 20 people win 5 months of Plus for free. No card needed and nothing to pay afterwards. Join our Discord server and react to the post in #christmas-giveaway before 24 December, 18:00 UTC.",
+      "link": "https://discord.gg/U5vbV77w7S",
+      "until": "2026-12-24T18:00:00Z",
+      "linkLabel": "Join the Discord"
+    },
+    {
       "id": "discord-support-server",
       "text": "Comics Downloader now has a support server on Discord. Ask for help, report a problem or request a site there. New GitHub issues are closed.",
       "link": "https://discord.gg/U5vbV77w7S",
