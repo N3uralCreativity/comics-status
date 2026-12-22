@@ -362,9 +362,10 @@
       "all": true,
       "groups": true
     },
-    "note": "Most chapters come from several groups; pick one in the panel. After a number of chapters the site asks you to confirm you are human: do that on the site, then resume.",
+    "note": "Keep a Toonkotsu tab open while it downloads. Most chapters come from several groups; pick one in the panel. After a number of chapters the site asks you to confirm you are human: do that on the site, then resume.",
     "steps": [
       "Pick a group in the panel: most chapters come from several.",
+      "Keep a Toonkotsu tab open until the download ends: the extension downloads through it.",
       "After a number of chapters, Toonkotsu asks you to confirm you are human and the download pauses. Confirm it on the site in your tab, then press Resume in the Downloads tab."
     ],
     "probe": {
